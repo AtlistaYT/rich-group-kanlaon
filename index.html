@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+header, footer{
+background: Darkblue;
+color: White;
+text-align: center;
+paddig:20px;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    height: 75%;
+}
+nav.sidebar {
+    width: 150px;
+    background: #e6e6e6;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+nav.sidebar li {
+    margin-bottom: 12px;
+}
+nav.sidebar a {
+    text-decoration: none;
+    color: #003366;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+ul {
+list-style-type: none;
+margin: 0;
+padding: 0;
+overflow: hidden;
+background-color: yellow;
+}
+
+li {
+float: left;
+}
+
+li a, .dropbtn {
+display: inline-block;
+color: red;
+text-align: center;
+padding: 14px 16px;
+text-decoration: none;
+}
+li a:hover, .dropdown:hover .dropbtn {
+background-color: lightblue;
+}
+.dropdown-content {
+display: none;
+position: absolute;
+background-color: yellow;
+min-width: 120px;
+}
+.dropdown-content a {
+color: red;
+padding: 12px 16px;
+text-decoration: none;
+display: block;
+text-align: left;
+}
+.dropdown-content a:hover {background-color: lightgreen;}
+.dropdown:hover .dropdown-content {
+display: block;
+}
+.quiz-q { background:#f9f9f9; padding:12px; margin:10px 0; border-left:4px solid darkblue; }
+.quiz-q label { display:block; margin:4px 0; cursor:pointer; }
+button.submit-btn { background:darkblue; color:white; padding:12px 25px; border:none; cursor:pointer; font-size:16px; border-radius:5px; }
+#result { font-size:22px; font-weight:bold; margin-top:15px; }
+</style>
+</head><body>
+<header><h1>Group Website</h1><h3>Santo Domingo Integrated High School</h3></header>
+<ul class="topnav">
+<li><a href="index.html">Home</a></li>
+<li><a onclick="loadContent('Guide')">Guide</a></li>
+<li><a onclick="loadContent('Ct')">Content</a></li>
+<li><a onclick="loadContent('Information')">Information</a></li>
+<li><a onclick="loadContent('Activities')">Activities</a></li>
+<li><a onclick="loadContent('Assessments')">Assessments</a></li>
+<li><a onclick="loadContent('Enrichment')">Enrichment Activities</a></li>
+<li class="dropdown"><a href="javascript:void(0)" class="dropbtn">About</a><div class="dropdown-content"><a onclick="loadContent('GM')">Group Members</a></div></li>
+</ul>
+<div class="container">
+<nav class="sidebar"><ul>
+<li><a onclick="loadContent('mission')">Performance Standard</a></li>
+<li><a onclick="loadContent('vision')">Content Standard</a></li>
+<li><a onclick="loadContent('core')">Learning Competency</a></li>
+<li><a onclick="loadContent('Reference')">Reference</a></li>
+</ul></nav>
+<main id="content"><h1>Welcome Grade 7 Learners!<br><br>Technology & Livelihood Education</h1></main>
+</div>
+<footer><p>&copy;Group Ni Richard - 10 - Kanlaon</p></footer><script>
+function loadContent(section){
+const content=document.getElementById('content');
+if(section==='mission'){content.innerHTML=`<h2>Performance standard</h2><p>The learners perform mensuration and calculations following safety precautions.</p>`;}
+else if(section==='vision'){content.innerHTML=`<h2>Content Standard</h2><p>Demonstrate an understanding of the concepts in industrial arts services.<br><br>Demonstrate an understanding of the uses and maintenance of hand tools, power tools, instruments, and equipment.<br><br>Demonstrate an understanding of the concepts and principles in performing mensuration and calculations.</p>`;}
+else if(section==='core'){content.innerHTML=`<h1>Learning Competency</h1><br><h2>Industrial Arts</h2><p>Identify the uses and maintenance of hand tools,power tools,instruments,equipment.</p>`;}
+else if(section==='Reference'){content.innerHTML=`<h1>Reference</h1><p>Grade 7 TLE Budget of Work - AFA / FCS / IA - Weeks 4 to 5 - Industrial Arts</p>`;}
+else if(section==='GM'){content.innerHTML=`<mark><h1>Group Members</h1><br><h1><a href="https://www.facebook.com/share/1GgprvjkNb/">Richard Terrazola</a></h1><br><h1><a href="https://www.facebook.com/share/19sPE5zxcG/">Ranhniel Gagaracruz</h1></a><br><h1><a href="https://www.facebook.com/justinejohn.camorabagao">Justine Bagao</h1></a><br><h1><a href="https://www.facebook.com/glarenceco">Glarence Co</h1><br></a></mark>`;}
+
+else if(section==='Ct'){
+content.innerHTML=`
+<h1>Content</h1>
+<h2>Week 4 to 5: Industrial Arts</h2>
+<p><b>Topic:</b> Identify the uses and maintenance of hand tools, power tools, instruments, and equipment.</p>
+
+<h3>What You Will Learn:</h3>
+<p>1. What is Industrial Arts and why tools are important.<br>
+2. The uses of Hand Tools - Hammer, Screwdriver, Pliers, Hand Saw, Wrench, Chisel.<br>
+3. The uses of Power Tools - Electric Drill, Grinder, Jigsaw, Electric Sander.<br>
+4. The uses of Instruments and Equipment - Tape Measure, Ruler, Try Square, Caliper, Level Bar, Workbench / Vise.<br>
+5. How to take care of tools - Clean, Oil, Sharpen, Tighten, Proper Storage, and Check before use.<br>
+6. Safety rules when using tools.</p>
+
+<h3>Why Do We Need To Learn This?</h3>
+<p>If you know the right use of each tool, you will not get hurt, you will not break the tool, and your work will be clean and correct. If you know how to maintain tools, they will last longer and will always be ready to use.</p>
+
+<h3>Parts of This eSIM:</h3>
+<p><b>Information</b> - Read this first to learn the uses and maintenance of tools.<br>
+<b>Activities</b> - Do the Tool Identification Drill and Tool Care Workshop.<br>
+<b>Enrichment Activities</b> - Extra activities at home.<br>
+<b>Assessments</b> - Answer the 10 questions and see your score.</p>
+`;
+}
+else if(section==='Guide'){content.innerHTML=`<h1>Guide</h1><h2>This eSIM is designed for you who struggle and encounter difficulty in performing simple identifying the uses and maintenance of hand tools, power tools, instruments, and equipment. Doing different activities / cards will enhance your knowledge and skills. 
+<br><br>
+Directions:
+-Read each card carefully.<br>
+-Study the information and examples provided.<br>
+-Complete all activities.<br>
+-Answer the assessment honestly.<br>
+-Ask your teacher for assistance when needed. </h2>`;}
+else if(section==='Information'){content.innerHTML=`
+<h1>Information</h1>
+<h2>Week 4 to 5: Industrial Arts</h2>
+<p><b>Learning Competency:</b> Identify the uses and maintenance of hand tools, power tools, instruments, and equipment.</p>
+<h3>1. What is Industrial Arts?</h3>
+<p>Industrial Arts is learning how to use tools correctly, safely, and how to take care of them so they will last longer and will not cause accidents.</p>
+<h3>2. Hand Tools - Uses</h3>
+<p><b>Hammer</b> - For driving nails in and pulling nails out.<br><b>Screwdriver</b> - For tightening and loosening screws.<br><b>Pliers</b> - For gripping, bending, twisting, and cutting wires.<br><b>Hand Saw</b> - For cutting wood.<br><b>Wrench</b> - For tightening and loosening bolts and nuts.<br><b>Chisel</b> - For cutting and shaping wood or metal.</p>
+<h3>3. Power Tools - Uses</h3>
+<p><b>Electric Drill</b> - For making holes in wood, metal, and wall. Needs electricity.<br><b>Grinder / Angle Grinder</b> - For sharpening, cutting, and smoothing metal.<br><b>Jigsaw</b> - For cutting curved shapes in wood.<br><b>Electric Sander</b> - For smoothing wood surfaces.</p>
+<h3>4. Instruments and Equipment - Uses</h3>
+<p><b>Tape Measure / Steel Tape</b> - For measuring long lengths.<br><b>Ruler / Steel Rule</b> - For measuring short lengths.<br><b>Try Square</b> - For checking if an edge is 90 degrees.<br><b>Caliper</b> - For measuring inside, outside, and depth accurately.<br><b>Level Bar</b> - For checking if a surface is level or straight.<br><b>Workbench / Vise</b> - For holding materials firmly while working.</p>
+<h3>5. Maintenance of Tools and Equipment</h3>
+<p>Maintenance means taking care of tools so they stay safe and working.</p>
+<p><b>1. Clean After Use</b> - Remove dust, dirt, rust, and oil. Wipe with dry cloth.<br><b>2. Oil / Lubricate</b> - Put a little oil on moving parts and metal parts to prevent rust.<br><b>3. Sharpen</b> - Sharpen blades of saw, chisel, and grinder when dull.<br><b>4. Tighten</b> - Check and tighten loose handles, screws, and bolts.<br><b>5. Proper Storage</b> - Return tools to toolbox, cabinet, or tool rack. Keep in a dry and clean place. Do not throw tools anywhere.<br><b>6. Check Before and After Use</b> - Check if handle is cracked, cord is damaged, or blade is dull. Do not use damaged tools. Report to teacher.</p>
+<h3>6. Safety Reminders</h3>
+<p>1. Use the right tool for the right job.<br>2. Wear PPE - safety goggles, gloves, closed shoes.<br>3. Unplug power tools after using.<br>4. Do not play while holding tools.</p>
+`;}else if(section==='Activities'){content.innerHTML=`
+<h1>Activities</h1>
+<h2>Activity 1: Tool Identification and Function Drill</h2>
+<p><b>Direction:</b> Recognizing different tools, instruments, and equipment and their purposes. Examine the tools, name each item and explain its primary use.</p>
+<p>1. Hammer - Use: ____________________<br>2. Screwdriver - Use: ____________________<br>3. Pliers - Use: ____________________<br>4. Hand Saw - Use: ____________________<br>5. Electric Drill - Use: ____________________<br>6. Grinder - Use: ____________________<br>7. Tape Measure - Use: ____________________<br>8. Try Square - Use: ____________________<br>9. Caliper - Use: ____________________<br>10. Wrench - Use: ____________________</p>
+<h2>Activity 2: Tool Care and Maintenance Workshop</h2>
+<p><b>Direction:</b> Learning proper care and safe maintenance of Industrial Arts tools and equipment. Demonstrate cleaning, proper storage, and basic maintenance procedures for selected tools.</p>
+<p><b>Choose 3 tools and do this:</b></p>
+<p>Tool 1: __________<br>Cleaning: __________<br>Maintenance: __________<br>Storage: __________</p>
+<p>Tool 2: __________<br>Cleaning: __________<br>Maintenance: __________<br>Storage: __________</p>
+<p>Tool 3: __________<br>Cleaning: __________<br>Maintenance: __________<br>Storage: __________</p>
+<p><b>Steps:</b> 1. Clean 2. Check if damaged 3. Oil / Sharpen / Tighten if needed 4. Return to proper storage</p>
+`;}
+else if(section==='Enrichment'){content.innerHTML=`
+<h1>Enrichment Activities</h1>
+<h2>Enrichment 1: Tool Identification Challenge</h2>
+<p>Draw or paste pictures of 5 tools you see at home or in school. Name each tool and write its primary use and one way to maintain it.<br>Example: Hammer - For driving nails - Clean and store in dry place.</p>
+<h2>Enrichment 2: Home Tool Care Check</h2>
+<p>Check tools at home. List 3 tools that need cleaning, oiling, or tightening. Write what you will do to maintain them.<br>Example: 1. Pliers - Rusty, need to clean and oil.</p>
+<h2>Enrichment 3: My Tool Organizer</h2>
+<p>Using recyclable materials like cardboard or wood, make a simple tool holder / organizer. Label each tool with its name and use. Take a picture and present it to the class.</p>
+`;}else if(section==='Assessments'){
+content.innerHTML=`
+<h1>Assessments</h1><p><b>Direction:</b> Click the circle of your answer. Then click Submit. Topic: Weeks 4 to 5 only.</p>
+<div class="quiz-q"><b>1. What is the use of a Hammer?</b><label><input type="radio" name="q1" value="A"> A. For driving nails</label><label><input type="radio" name="q1" value="B"> B. For measuring length</label><label><input type="radio" name="q1" value="C"> C. For making holes</label></div>
+<div class="quiz-q"><b>2. What is the use of a Screwdriver?</b><label><input type="radio" name="q2" value="A"> A. For cutting wood</label><label><input type="radio" name="q2" value="B"> B. For tightening and loosening screws</label><label><input type="radio" name="q2" value="C"> C. For sharpening metal</label></div>
+<div class="quiz-q"><b>3. Which tool is used for gripping, bending, and cutting wires?</b><label><input type="radio" name="q3" value="A"> A. Try Square</label><label><input type="radio" name="q3" value="B"> B. Pliers</label><label><input type="radio" name="q3" value="C"> C. Hand Saw</label></div>
+<div class="quiz-q"><b>4. Which tool is used for cutting wood?</b><label><input type="radio" name="q4" value="A"> A. Hand Saw</label><label><input type="radio" name="q4" value="B"> B. Wrench</label><label><input type="radio" name="q4" value="C"> C. Caliper</label></div>
+<div class="quiz-q"><b>5. Which is a POWER tool?</b><label><input type="radio" name="q5" value="A"> A. Hammer</label><label><input type="radio" name="q5" value="B"> B. Electric Drill</label><label><input type="radio" name="q5" value="C"> C. Wrench</label></div>
+<div class="quiz-q"><b>6. What is the use of an Electric Drill?</b><label><input type="radio" name="q6" value="A"> A. For making holes</label><label><input type="radio" name="q6" value="B"> B. For measuring</label><label><input type="radio" name="q6" value="C"> C. For checking angle</label></div>
+<div class="quiz-q"><b>7. What is the use of a Try Square?</b><label><input type="radio" name="q7" value="A"> A. For making holes</label><label><input type="radio" name="q7" value="B"> B. For checking 90-degree angle</label><label><input type="radio" name="q7" value="C"> C. For cutting metal</label></div>
+<div class="quiz-q"><b>8. What is the use of a Tape Measure?</b><label><input type="radio" name="q8" value="A"> A. For cutting wood</label><label><input type="radio" name="q8" value="B"> B. For measuring long lengths</label><label><input type="radio" name="q8" value="C"> C. For tightening bolts</label></div>
+<div class="quiz-q"><b>9. Which is a correct maintenance practice?</b><label><input type="radio" name="q9" value="A"> A. Leave tools wet and dirty</label><label><input type="radio" name="q9" value="B"> B. Clean, oil, and store in dry place</label><label><input type="radio" name="q9" value="C"> C. Throw tools anywhere</label></div>
+<div class="quiz-q"><b>10. What should you do if a tool is damaged?</b><label><input type="radio" name="q10" value="A"> A. Still use it</label><label><input type="radio" name="q10" value="B"> B. Do not use it, report it to teacher</label><label><input type="radio" name="q10" value="C"> C. Hide it</label></div>
+<button class="submit-btn" onclick="checkQuiz()">Submit</button>
+<div id="result"></div>
+`;
+}
+}function checkQuiz(){
+var answers={q1:'A',q2:'B',q3:'B',q4:'A',q5:'B',q6:'A',q7:'B',q8:'B',q9:'B',q10:'B'};
+var score=0; var total=10; var unanswered=0;
+for(var i=1;i<=10;i++){
+var q='q'+i;
+var sel=document.querySelector('input[name="'+q+'"]:checked');
+if(!sel){unanswered++;}
+else if(sel.value===answers[q]){score++;}
+}
+var res=document.getElementById('result');
+if(unanswered>0){res.innerHTML='Please answer all questions. You still have '+unanswered+' unanswered.'; res.style.color='red'; return;}
+res.innerHTML='Your Score: '+score+' / '+total;
+if(score===10){res.innerHTML+='<br>Perfect! Excellent!';}
+else if(score>=7){res.innerHTML+='<br>Great Job!';}
+else if(score>=5){res.innerHTML+='<br>Good, Keep Practicing!';}
+else{res.innerHTML+='<br>Please review the Information again.';}
+res.style.color='darkblue';
+}
+</script>
+</body>
+</html>
